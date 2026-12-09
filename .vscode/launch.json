@@ -1,0 +1,16 @@
+{
+    "configurations": [
+        {
+            "type": "chrome",
+            "name": "http://127.0.0.1:3000/brand.html?serverWindowId=b2df129d-d86c-4571-825f-297a38bc1b8b",
+            "request": "launch",
+            "url": "http://127.0.0.1:3000/brand.html?serverWindowId=b2df129d-d86c-4571-825f-297a38bc1b8b"
+        },
+        {
+            "type": "chrome",
+            "name": "http://127.0.0.1:3000/index.html?serverWindowId=e7685c9c-8f94-4913-9216-63c7fca8f9c6",
+            "request": "launch",
+            "url": "http://127.0.0.1:3000/index.html?serverWindowId=e7685c9c-8f94-4913-9216-63c7fca8f9c6"
+        }
+    ]
+}
