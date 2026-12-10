@@ -50,10 +50,187 @@ if (motto) {
   showMotto(0);
 }
 
+/* ---------- 首頁田間小遊戲 ---------- */
+var soundGame = document.getElementById('sound-game');
+if (soundGame) {
+  var soundChoices = soundGame.querySelectorAll('.sound-choice');
+  var soundFeedback = document.getElementById('sound-feedback');
+  var soundAudio = document.getElementById('sound-audio');
+  var soundPlay = document.getElementById('sound-play');
+  var soundProgress = document.getElementById('sound-progress');
+  var soundTime = document.getElementById('sound-time');
+  var SOUND_CLIP_SECONDS = 15;
+  soundChoices.forEach(function (button) {
+    button.addEventListener('click', function () {
+      var selected = button.getAttribute('aria-pressed') !== 'true';
+      button.setAttribute('aria-pressed', selected ? 'true' : 'false');
+    });
+  });
+  soundPlay.addEventListener('click', function () {
+    if (!soundAudio.paused) {
+      soundAudio.pause();
+      soundPlay.textContent = '繼續播放片段';
+      soundPlay.setAttribute('aria-pressed', 'false');
+      return;
+    }
+    if (soundAudio.currentTime >= SOUND_CLIP_SECONDS) {
+      soundAudio.currentTime = 0;
+      soundProgress.value = 0;
+      soundTime.textContent = '0 / ' + SOUND_CLIP_SECONDS + ' 秒';
+    }
+    soundAudio.play().then(function () {
+      soundPlay.textContent = '暫停片段';
+      soundPlay.setAttribute('aria-pressed', 'true');
+    }).catch(function () {
+      soundFeedback.textContent = '音檔播放失敗，請重新載入頁面再試一次。';
+    });
+  });
+  soundAudio.addEventListener('timeupdate', function () {
+    var elapsed = Math.min(soundAudio.currentTime, SOUND_CLIP_SECONDS);
+    soundProgress.value = elapsed;
+    soundTime.textContent = Math.floor(elapsed) + ' / ' + SOUND_CLIP_SECONDS + ' 秒';
+    if (soundAudio.currentTime >= SOUND_CLIP_SECONDS) {
+      soundAudio.pause();
+      soundAudio.currentTime = SOUND_CLIP_SECONDS;
+      soundPlay.textContent = '再聽一次 15 秒片段';
+      soundPlay.setAttribute('aria-pressed', 'false');
+    }
+  });
+  soundAudio.addEventListener('error', function () {
+    soundPlay.disabled = true;
+    soundFeedback.textContent = '音檔載入失敗，請稍後再試。';
+  });
+  document.getElementById('sound-check').addEventListener('click', function () {
+    var selected = 0;
+    soundChoices.forEach(function (button) {
+      if (button.getAttribute('aria-pressed') === 'true') selected++;
+    });
+    soundFeedback.textContent = '你在短片裡標記了 ' + selected + ' 種聲音。再聽一次，也可以改選。';
+  });
+}
+
+var careMatch = document.getElementById('care-match');
+if (careMatch) {
+  var matchCards = careMatch.querySelectorAll('.match-card');
+  var matchFeedback = document.getElementById('match-feedback');
+  var matchReset = document.getElementById('match-reset');
+  var selectedCards = [], matchedPairs = 0, matchLocked = false;
+  matchCards.forEach(function (card) {
+    card.addEventListener('click', function () {
+      if (matchLocked || card.disabled || selectedCards.indexOf(card) !== -1) return;
+      card.classList.add('is-selected');
+      card.setAttribute('aria-pressed', 'true');
+      selectedCards.push(card);
+      if (selectedCards.length < 2) return;
+      matchLocked = true;
+      var first = selectedCards[0], second = selectedCards[1];
+      if (first.dataset.pair === second.dataset.pair && first.dataset.side !== second.dataset.side) {
+        selectedCards.forEach(function (selectedCard) {
+          selectedCard.classList.remove('is-selected');
+          selectedCard.classList.add('is-matched');
+          selectedCard.disabled = true;
+        });
+        matchedPairs++;
+        selectedCards = [];
+        matchLocked = false;
+        matchFeedback.textContent = '配對成功 ' + matchedPairs + ' / 4 組。';
+        if (matchedPairs === 4) {
+          matchFeedback.textContent = '全部配對成功！你找到農場照顧土地的四個方法。';
+          matchReset.hidden = false;
+        }
+      } else {
+        selectedCards.forEach(function (selectedCard) { selectedCard.classList.add('is-wrong'); });
+        matchFeedback.textContent = '這兩張不太相配，再試試別組。';
+        window.setTimeout(function () {
+          selectedCards.forEach(function (selectedCard) {
+            selectedCard.classList.remove('is-selected', 'is-wrong');
+            selectedCard.setAttribute('aria-pressed', 'false');
+          });
+          selectedCards = [];
+          matchLocked = false;
+        }, 700);
+      }
+    });
+  });
+  matchReset.addEventListener('click', function () {
+    matchCards.forEach(function (card) {
+      card.disabled = false;
+      card.classList.remove('is-selected', 'is-matched', 'is-wrong');
+      card.setAttribute('aria-pressed', 'false');
+    });
+    selectedCards = [];
+    matchedPairs = 0;
+    matchLocked = false;
+    matchFeedback.textContent = '配對成功 0 / 4 組。';
+    matchReset.hidden = true;
+  });
+}
+
+var animalHunt = document.getElementById('animal-hunt');
+if (animalHunt) {
+  var animalSpots = animalHunt.querySelectorAll('.animal-hide-spot');
+  var animalHuntFeedback = document.getElementById('animal-hunt-feedback');
+  var foundAnimals = 0;
+  animalSpots.forEach(function (spot) {
+    var card = spot.parentNode;
+    var animalAudio = card.querySelector('.animal-call-audio');
+    var animalQuiz = card.querySelector('.animal-quiz');
+    var answerFeedback = card.querySelector('.animal-quiz-feedback');
+    var answers = card.querySelectorAll('.animal-answer');
+    spot.addEventListener('click', function () {
+      if (spot.classList.contains('is-found')) {
+        animalAudio.currentTime = 0;
+        animalAudio.play().catch(function () {
+          answerFeedback.textContent = '叫聲播放失敗，請使用下方的播放控制再試一次。';
+        });
+        return;
+      }
+      animalHunt.querySelectorAll('.animal-call-audio').forEach(function (audio) {
+        if (audio !== animalAudio) audio.pause();
+      });
+      animalAudio.hidden = false;
+      animalAudio.currentTime = 0;
+      animalAudio.play().then(function () {
+        animalQuiz.hidden = false;
+        answerFeedback.textContent = '聽聽看，選一個答案。';
+      }).catch(function () {
+        animalQuiz.hidden = false;
+        answerFeedback.textContent = '叫聲播放失敗，仍可試著猜猜看。';
+      });
+    });
+    answers.forEach(function (answer) {
+      answer.addEventListener('click', function () {
+        if (spot.classList.contains('is-found') || answer.disabled) return;
+        if (answer.dataset.choice === spot.dataset.animal) {
+          spot.classList.add('is-found');
+          spot.setAttribute('aria-pressed', 'true');
+          spot.setAttribute('aria-label', '答對了，已找到動物；點擊重播叫聲');
+          answers.forEach(function (option) { option.disabled = true; });
+          card.querySelector('.animal-answers').hidden = true;
+          answerFeedback.textContent = '答對了！你找到 ' + answer.textContent + '。';
+          foundAnimals++;
+          animalHuntFeedback.textContent = foundAnimals === animalSpots.length
+            ? '全部猜對了！點動物圖片還能重播叫聲。'
+            : '答對 ' + foundAnimals + ' / ' + animalSpots.length + ' 題，還有一隻動物等你猜。';
+        } else {
+          answer.classList.add('is-wrong');
+          answer.disabled = true;
+          answerFeedback.textContent = '還不是，再聽一次或換個選項。';
+          window.setTimeout(function () {
+            answer.classList.remove('is-wrong');
+            answer.disabled = false;
+          }, 600);
+        }
+      });
+    });
+  });
+}
+
 /* ---------- 3. 翻牌知識卡（02 和土地好好相處）---------- */
 document.querySelectorAll('.flip').forEach(function (card) {
   card.addEventListener('click', function () {
     var flipped = card.classList.toggle('is-flipped');
+    card.classList.add('is-visited');
     card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
   });
 });

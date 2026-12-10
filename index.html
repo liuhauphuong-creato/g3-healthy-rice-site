@@ -59,6 +59,106 @@
       </div>
     </section>
 
+    <section class="reveal">
+      <h2>來玩兩個田間小遊戲</h2>
+      <div class="mini-game-grid">
+        <article class="panel" id="sound-game">
+          <h3>聽聲尋寶</h3>
+          <p>聽聽集集清水溪旁的短片段，勾選你聽見的聲音，這次不設標準答案。</p>
+          <audio id="sound-audio" preload="none" aria-label="集集清水溪旁環境錄音的前 15 秒">
+            <source src="audio/jiji-qingshui-creek.mp3" type="audio/mpeg">
+            您的瀏覽器不支援音訊播放，<a href="audio/jiji-qingshui-creek.mp3">下載音檔</a>。
+          </audio>
+          <button class="btn" type="button" id="sound-play" aria-pressed="false">播放 15 秒片段</button>
+          <progress class="sound-clip-progress" id="sound-progress" max="15" value="0" aria-label="短片段播放進度"></progress>
+          <p class="note" id="sound-time">0 / 15 秒</p>
+          <p class="note">想聽完整錄音？前往 <a href="land.html">02 和土地好好相處</a>。</p>
+          <div class="sound-options" role="group" aria-label="選擇錄音中的聲音">
+            <button class="sound-choice" type="button" data-sound="water" aria-pressed="false">溪水聲</button>
+            <button class="sound-choice" type="button" data-sound="birds" aria-pressed="false">鳥鳴</button>
+            <button class="sound-choice" type="button" data-sound="dog" aria-pressed="false">狗聲</button>
+            <button class="sound-choice" type="button" data-sound="traffic" aria-pressed="false">交通聲</button>
+            <button class="sound-choice" type="button" data-sound="frog" aria-pressed="false">蛙鳴</button>
+            <button class="sound-choice" type="button" data-sound="bell" aria-pressed="false">鐘聲</button>
+          </div>
+          <button class="btn" type="button" id="sound-check">看看我聽到幾種</button>
+          <p class="game-feedback" id="sound-feedback" aria-live="polite">選好後，看看你聽見幾種聲音。</p>
+        </article>
+        <article class="panel" id="care-match">
+          <h3>農場用心配對</h3>
+          <p>各點一張「農場用心」和「做法或用意」，配成四組。</p>
+          <div class="match-board">
+            <div class="match-column">
+              <h4>農場用心</h4>
+              <div class="match-options">
+                <button class="match-card" type="button" data-side="care" data-pair="water" aria-pressed="false">山泉水引流</button>
+                <button class="match-card" type="button" data-side="care" data-pair="bird" aria-pressed="false">友善防鳥線</button>
+                <button class="match-card" type="button" data-side="care" data-pair="grass" aria-pressed="false">田埂留草 30 公分</button>
+                <button class="match-card" type="button" data-side="care" data-pair="farming" aria-pressed="false">友善耕作</button>
+              </div>
+            </div>
+            <div class="match-column">
+              <h4>做法或用意</h4>
+              <div class="match-options">
+                <button class="match-card" type="button" data-side="detail" data-pair="grass" aria-pressed="false">留給小動物更多棲身空間</button>
+                <button class="match-card" type="button" data-side="detail" data-pair="farming" aria-pressed="false">生態種稻並取得產銷履歷</button>
+                <button class="match-card" type="button" data-side="detail" data-pair="water" aria-pressed="false">引濁水溪源頭第一站的水灌溉</button>
+                <button class="match-card" type="button" data-side="detail" data-pair="bird" aria-pressed="false">用棉線拉陣，驅鳥而不傷鳥</button>
+              </div>
+            </div>
+          </div>
+          <p class="game-feedback" id="match-feedback" aria-live="polite">配對成功 0 / 4 組。</p>
+          <button class="btn" type="button" id="match-reset" hidden>重新配對</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>田邊動物躲貓貓</h2>
+      <p>點樹梢或草叢先聽叫聲，再從選項猜猜看；答對後才會揭曉動物。聲音是公開素材，不是在鹿光米農場錄製。</p>
+      <div class="animal-hunt-grid" id="animal-hunt">
+        <article class="panel animal-hunt-card">
+          <button class="animal-hide-spot" type="button" data-animal="sparrow" aria-pressed="false" aria-label="點擊樹梢播放聲音">
+            <span class="hide-cover"><span class="hide-symbol" aria-hidden="true">🌳</span><strong>樹梢</strong><small>點一下找找</small></span>
+            <span class="hide-reveal"><img src="images/tree-sparrow.jpg" alt="停在枝頭的麻雀" loading="lazy"><strong>麻雀</strong></span>
+          </button>
+          <audio class="animal-call-audio" id="animal-call-sparrow" controls preload="none" hidden aria-label="麻雀鳴叫音檔">
+            <source src="audio/house-sparrow-chirping.ogg" type="audio/ogg">
+            您的瀏覽器不支援音訊播放，<a href="audio/house-sparrow-chirping.ogg">下載麻雀鳴叫音檔</a>。
+          </audio>
+          <div class="animal-quiz" hidden>
+            <p>剛才的叫聲是哪種動物？</p>
+            <div class="animal-answers" role="group" aria-label="選擇剛才叫聲的動物">
+              <button class="animal-answer" type="button" data-choice="muntjac">山羌</button>
+              <button class="animal-answer" type="button" data-choice="sparrow">麻雀</button>
+              <button class="animal-answer" type="button" data-choice="leopard-cat">石虎</button>
+            </div>
+            <p class="animal-quiz-feedback" aria-live="polite"></p>
+          </div>
+        </article>
+        <article class="panel animal-hunt-card">
+          <button class="animal-hide-spot" type="button" data-animal="muntjac" aria-pressed="false" aria-label="點擊草叢播放聲音">
+            <span class="hide-cover"><span class="hide-symbol" aria-hidden="true">🌿</span><strong>草叢</strong><small>點一下找找</small></span>
+            <span class="hide-reveal"><img src="images/formosan-muntjac.jpg" alt="三隻山羌在林地間覓食" loading="lazy"><strong>山羌</strong></span>
+          </button>
+          <audio class="animal-call-audio" id="animal-call-muntjac" controls preload="none" hidden aria-label="山羌警戒叫聲音檔">
+            <source src="audio/reeves-muntjac-call.ogg" type="audio/ogg">
+            您的瀏覽器不支援音訊播放，<a href="audio/reeves-muntjac-call.ogg">下載山羌叫聲音檔</a>。
+          </audio>
+          <div class="animal-quiz" hidden>
+            <p>剛才的叫聲是哪種動物？</p>
+            <div class="animal-answers" role="group" aria-label="選擇剛才叫聲的動物">
+              <button class="animal-answer" type="button" data-choice="leopard-cat">石虎</button>
+              <button class="animal-answer" type="button" data-choice="muntjac">山羌</button>
+              <button class="animal-answer" type="button" data-choice="sparrow">麻雀</button>
+            </div>
+            <p class="animal-quiz-feedback" aria-live="polite"></p>
+          </div>
+        </article>
+      </div>
+      <p class="game-feedback" id="animal-hunt-feedback" aria-live="polite">先聽叫聲，再選一個答案。</p>
+    </section>
+
     <section class="todo reveal">
       <p>組長請在這裡放一張<strong>實地走訪鹿光米農場時拍的照片</strong>（請先取得農場同意），並寫一句「我們在田裡看見了什麼」。完成後刪除這個虛線框。</p>
     </section>
