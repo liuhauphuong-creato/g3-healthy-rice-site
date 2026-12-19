@@ -22,6 +22,25 @@ if ('IntersectionObserver' in window) {
   reveals.forEach(function (el) { el.classList.add('is-in'); });
 }
 
+/* ---------- 首頁：米飯來源 3D 開關故事 ---------- */
+var originToggle = document.getElementById('origin-toggle');
+if (originToggle) {
+  var originStory = document.getElementById('origin-story');
+  originToggle.addEventListener('click', function () {
+    var isOpen = originToggle.getAttribute('aria-expanded') === 'true';
+    originToggle.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+    if (isOpen) {
+      originStory.hidden = true;
+      originStory.classList.remove('is-playing');
+    } else {
+      originStory.hidden = false;
+      originStory.classList.remove('is-playing');
+      void originStory.offsetWidth;
+      originStory.classList.add('is-playing');
+    }
+  });
+}
+
 /* ---------- 2. 首頁策展命題輪播 ---------- */
 var motto = document.getElementById('motto');
 if (motto) {
