@@ -359,12 +359,14 @@ th { background: var(--color-soft); }
 /* 首頁：圖片英雄區與立體標題 */
 .home-hero {
   position: relative;
+  width: 100vw;
   min-height: 620px;
   display: grid;
   align-items: center;
   overflow: hidden;
+  margin-left: calc(50% - 50vw);
   margin-top: 1rem;
-  border-radius: 24px;
+  border-radius: 0;
   background: var(--color-main);
   isolation: isolate;
 }
@@ -458,4 +460,21 @@ th { background: var(--color-soft); }
 }
 @media (prefers-reduced-motion: reduce) {
   .home-hero-title { transform: none; text-shadow: 0 3px 10px var(--color-main); }
+}
+
+/* 首頁：地圖橫向滿版 */
+.home-map-section {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+}
+.home-map-figure {
+  margin: 0;
+}
+.home-map-image {
+  width: 100vw;
+  max-width: none;
+  border-radius: 0;
+}
+.home-map-figure figcaption {
+  padding: 0.4rem 1.2rem 0;
 }
