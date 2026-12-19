@@ -355,3 +355,107 @@ th { background: var(--color-soft); }
   .origin-switch, .origin-switch::before,
   .origin-story.is-playing .origin-line { transition: none; animation: none; }
 }
+
+/* 首頁：圖片英雄區與立體標題 */
+.home-hero {
+  position: relative;
+  min-height: 620px;
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+  margin-top: 1rem;
+  border-radius: 24px;
+  background: var(--color-main);
+  isolation: isolate;
+}
+.home-hero-image {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 0;
+}
+.home-hero-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--color-main) 92%, transparent) 0%, color-mix(in srgb, var(--color-main) 72%, transparent) 46%, color-mix(in srgb, var(--color-main) 12%, transparent) 74%),
+    linear-gradient(0deg, color-mix(in srgb, var(--color-main) 32%, transparent), transparent 45%);
+}
+.home-hero-content {
+  width: min(620px, 72%);
+  padding: clamp(2rem, 6vw, 4.5rem);
+  color: var(--color-bg);
+  perspective: 900px;
+}
+.home-hero-eyebrow {
+  margin: 0 0 0.8rem;
+  color: var(--color-bg);
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+.home-hero-title {
+  margin: 0;
+  color: var(--color-bg);
+  font-size: clamp(3.2rem, 8vw, 6.2rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+  text-shadow:
+    0 1px 0 var(--color-gold),
+    0 3px 0 var(--color-accent),
+    0 8px 18px color-mix(in srgb, var(--color-main) 85%, transparent);
+  transform: rotateY(-5deg);
+  transform-origin: left center;
+}
+.home-hero-title span { display: inline-block; }
+.home-hero-motto {
+  max-width: 540px;
+  min-height: 3.6em;
+  margin: 1.2rem 0 0.5rem;
+  color: var(--color-bg);
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  font-weight: 400;
+  line-height: 1.8;
+  text-shadow: 0 2px 8px var(--color-main);
+}
+.home-hero-dots { margin-bottom: 0.8rem; }
+.home-hero-dots button {
+  border-color: var(--color-bg);
+  box-shadow: 0 1px 5px var(--color-main);
+}
+.home-hero-dots button[aria-pressed="true"] { background: var(--color-gold); }
+.home-hero-button {
+  margin-top: 0;
+  background: var(--color-gold);
+  color: var(--color-main);
+  box-shadow: 0 5px 16px color-mix(in srgb, var(--color-main) 45%, transparent);
+}
+@media (max-width: 760px) {
+  .home-hero {
+    min-height: 620px;
+    align-items: end;
+  }
+  .home-hero-image { object-position: 58% center; }
+  .home-hero-shade {
+    background:
+      linear-gradient(0deg, color-mix(in srgb, var(--color-main) 96%, transparent) 0%, color-mix(in srgb, var(--color-main) 82%, transparent) 52%, color-mix(in srgb, var(--color-main) 12%, transparent) 82%);
+  }
+  .home-hero-content {
+    width: 100%;
+    padding: 2rem 1.3rem 2.2rem;
+  }
+  .home-hero-title {
+    font-size: clamp(2.7rem, 13vw, 4.3rem);
+    transform: none;
+  }
+  .home-hero-motto { min-height: 4.8em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-hero-title { transform: none; text-shadow: 0 3px 10px var(--color-main); }
+}
