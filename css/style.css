@@ -884,17 +884,36 @@ th { background: var(--color-soft); }
 }
 
 /* 參考資料與授權：文字框架 */
-.sources-page main :is(h1, h2, h3, p, li, th, td, .zone-no),
+.sources-page main :is(h2, h3, .zone-no),
+.sources-page main :is(p, li, th, td),
 .sources-page .site-footer p {
-  border: 1px solid var(--color-soft);
   border-radius: 8px;
-  background: var(--color-bg);
   color: var(--color-main);
   padding: 0.35rem 0.65rem;
 }
-.sources-page main :is(h1, h2, h3, .zone-no) {
+.sources-page main :is(h2, h3, .zone-no) {
+  border: 1px solid var(--color-main);
+  background: var(--color-soft);
   width: fit-content;
   max-width: 100%;
+}
+.sources-page main :is(p, li, th, td),
+.sources-page .site-footer p {
+  border: 1px solid var(--color-soft);
+  background: var(--color-bg);
+  width: fit-content;
+  max-width: 100%;
+}
+.sources-page .zone-head h1 {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  text-align: center;
+}
+.sources-page main ol,
+.sources-page main ul {
+  list-style-position: inside;
+  padding-left: 0;
 }
 .sources-page th,
 .sources-page td {
