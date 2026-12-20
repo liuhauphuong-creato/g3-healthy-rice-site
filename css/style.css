@@ -884,14 +884,15 @@ th { background: var(--color-soft); }
 }
 
 /* 參考資料與授權：文字框架 */
-.sources-page :is(h1, h2, h3, p, li, th, td, .zone-no) {
+.sources-page main :is(h1, h2, h3, p, li, th, td, .zone-no),
+.sources-page .site-footer p {
   border: 1px solid var(--color-soft);
   border-radius: 8px;
   background: var(--color-bg);
   color: var(--color-main);
   padding: 0.35rem 0.65rem;
 }
-.sources-page :is(h1, h2, h3, .zone-no) {
+.sources-page main :is(h1, h2, h3, .zone-no) {
   width: fit-content;
   max-width: 100%;
 }
