@@ -40,17 +40,25 @@
     </section>
 
     <section class="origin-hook reveal">
-      <h2>
-        <button class="origin-toggle" id="origin-toggle" type="button" aria-expanded="false" aria-controls="origin-story">
-          <span>你每天吃的那碗飯，是從哪裡來的？</span>
-          <span class="origin-switch" aria-hidden="true"></span>
-        </button>
-      </h2>
-      <div class="origin-story" id="origin-story" role="region" aria-label="米飯的來源" hidden>
-        <p class="origin-line">在南投鹿谷最北端的瑞田村，濁水溪與清水溝溪在這裡會合，沖積出鹿谷唯一的一片平原，大家叫它「鹿谷穀倉」。</p>
-        <p class="origin-line">一對夫妻在這裡種米，也把田邊的動物當成鄰居。</p>
-        <p class="origin-line">跟著六個展區，從田裡一路走回你的餐桌。</p>
+      <div class="origin-copy">
+        <h2>
+          <button class="origin-toggle" id="origin-toggle" type="button" aria-expanded="false" aria-controls="origin-story">
+            <span>你每天吃的那碗飯，是從哪裡來的？</span>
+            <span class="origin-switch" aria-hidden="true"></span>
+          </button>
+        </h2>
+        <div class="origin-story" id="origin-story" role="region" aria-label="米飯的來源" hidden>
+          <p class="origin-line">在南投鹿谷最北端的瑞田村，濁水溪與清水溝溪在這裡會合，沖積出鹿谷唯一的一片平原，大家叫它「鹿谷穀倉」。</p>
+          <p class="origin-line">一對夫妻在這裡種米，也把田邊的動物當成鄰居。</p>
+          <p class="origin-line">跟著六個展區，從田裡一路走回你的餐桌。</p>
+        </div>
       </div>
+      <figure class="origin-video">
+        <div class="video">
+          <iframe src="https://www.youtube-nocookie.com/embed/QjcBpJjWloo" title="吳佳穎－瑞田日鹿光米影片" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <figcaption>影片來源：吳佳穎 - # 瑞田日鹿光米 (與學校合作相關)</figcaption>
+      </figure>
     </section>
 
     <section class="reveal">
@@ -126,7 +134,7 @@
         <article class="panel animal-hunt-card">
           <button class="animal-hide-spot" type="button" data-animal="sparrow" aria-pressed="false" aria-label="點擊樹梢播放聲音">
             <span class="hide-cover"><span class="hide-symbol" aria-hidden="true">🌳</span><strong>樹梢</strong><small>點一下找找</small></span>
-            <span class="hide-reveal"><img src="images/tree-sparrow.jpg" alt="停在枝頭的麻雀" loading="lazy"><strong>麻雀</strong></span>
+            <span class="hide-reveal"><img src="images/麻雀.jpg" alt="站在地面的麻雀" loading="lazy"><strong>麻雀</strong></span>
           </button>
           <audio class="animal-call-audio" id="animal-call-sparrow" controls preload="none" hidden aria-label="麻雀鳴叫音檔">
             <source src="audio/house-sparrow-chirping.ogg" type="audio/ogg">
