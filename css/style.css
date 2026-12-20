@@ -882,6 +882,23 @@ th { background: var(--color-soft); }
   font-weight: 700;
   text-underline-offset: 0.2em;
 }
+
+/* 參考資料與授權：文字框架 */
+.sources-page :is(h1, h2, h3, p, li, th, td, .zone-no) {
+  border: 1px solid var(--color-soft);
+  border-radius: 8px;
+  background: var(--color-bg);
+  color: var(--color-main);
+  padding: 0.35rem 0.65rem;
+}
+.sources-page :is(h1, h2, h3, .zone-no) {
+  width: fit-content;
+  max-width: 100%;
+}
+.sources-page th,
+.sources-page td {
+  border-color: var(--color-soft);
+}
 @media (max-width: 700px) {
   .survey-mini-exhibit-frame iframe {
     height: 1080px;
