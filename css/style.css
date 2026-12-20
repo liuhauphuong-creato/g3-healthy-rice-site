@@ -420,19 +420,33 @@ th { background: var(--color-soft); }
   perspective: 900px;
 }
 .home-hero-eyebrow {
+  display: inline-block;
   margin: 0 0 0.8rem;
+  padding: 0.35rem 0.85rem;
+  border: 2px solid var(--color-bg);
+  border-radius: 10px;
   color: var(--color-bg);
+  background: color-mix(in srgb, var(--color-main) 72%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-bg) 38%, transparent);
   font-size: 0.95rem;
   font-weight: 400;
   letter-spacing: 0.04em;
 }
 .home-hero-title {
+  display: inline-block;
   margin: 0;
+  padding: 0.45rem 0.8rem 0.6rem;
+  border: 3px solid var(--color-bg);
+  border-radius: 14px;
   color: var(--color-bg);
   font-size: clamp(3.2rem, 8vw, 6.2rem);
   font-weight: 900;
   line-height: 1.05;
   letter-spacing: 0.04em;
+  background: color-mix(in srgb, var(--color-main) 68%, transparent);
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--color-bg) 42%, transparent),
+    0 10px 24px color-mix(in srgb, var(--color-main) 70%, transparent);
   text-shadow:
     0 1px 0 var(--color-gold),
     0 3px 0 var(--color-accent),
@@ -445,7 +459,12 @@ th { background: var(--color-soft); }
   max-width: 540px;
   min-height: 3.6em;
   margin: 1.2rem 0 0.5rem;
+  padding: 0.65rem 0.9rem;
+  border: 2px solid var(--color-bg);
+  border-radius: 12px;
   color: var(--color-bg);
+  background: color-mix(in srgb, var(--color-main) 76%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-bg) 34%, transparent);
   font-size: clamp(1.05rem, 2vw, 1.25rem);
   font-weight: 400;
   line-height: 1.8;
