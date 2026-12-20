@@ -916,9 +916,14 @@ th { background: var(--color-soft); }
   text-align: center;
 }
 .sources-page .zone-head h1 {
-  border: 0;
-  background: transparent;
-  padding: 0;
+  border: 3px solid var(--color-gold);
+  border-radius: 8px;
+  background: var(--color-soft);
+  box-shadow: 0 4px 0 var(--color-gold);
+  width: fit-content;
+  max-width: 100%;
+  margin: 0.8rem auto 0;
+  padding: 0.35rem 0.65rem;
   text-align: center;
 }
 .sources-page main ol,
