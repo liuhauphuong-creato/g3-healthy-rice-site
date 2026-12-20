@@ -682,6 +682,13 @@ th { background: var(--color-soft); }
   margin: 0.15rem 0;
 }
 @media (max-width: 700px) {
+  .health-mini-exhibit a {
+    grid-template-columns: 1fr;
+  }
+  .health-mini-exhibit img {
+    grid-column: 1;
+    grid-row: auto;
+  }
   .expert-video-grid,
   .cooking-class-grid {
     grid-template-columns: 1fr;
