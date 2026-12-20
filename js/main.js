@@ -11,6 +11,79 @@ function saveData(key, value) {
   try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* 瀏覽器不允許儲存時就略過 */ }
 }
 
+/* ---------- 全站展覽背景音 ---------- */
+(function () {
+  var PLAYER_KEY = 'g3-exhibit-music';
+  var playerState = loadData(PLAYER_KEY, { playing: false, volume: 0.3 });
+  var player = document.createElement('aside');
+  player.className = 'exhibit-player';
+  player.setAttribute('aria-label', '展覽背景音樂');
+  player.innerHTML =
+    '<audio id="exhibit-music" loop preload="metadata">' +
+      '<source src="audio/jiji-qingshui-creek.mp3" type="audio/mpeg">' +
+      '您的瀏覽器不支援音訊播放。' +
+    '</audio>' +
+    '<button class="exhibit-player-toggle" type="button" aria-pressed="false">播放展覽音樂</button>' +
+    '<label class="exhibit-player-volume">音量' +
+      '<input type="range" min="0" max="100" value="' + Math.round(playerState.volume * 100) + '" aria-label="展覽背景音量">' +
+    '</label>' +
+    '<span class="exhibit-player-status" aria-live="polite"></span>';
+  document.body.appendChild(player);
+
+  var audio = player.querySelector('#exhibit-music');
+  var toggle = player.querySelector('.exhibit-player-toggle');
+  var volume = player.querySelector('input[type="range"]');
+  var status = player.querySelector('.exhibit-player-status');
+  audio.volume = playerState.volume;
+
+  function setPlaying(isPlaying) {
+    toggle.setAttribute('aria-pressed', isPlaying ? 'true' : 'false');
+    toggle.textContent = isPlaying ? '暫停展覽音樂' : '播放展覽音樂';
+    status.textContent = isPlaying ? '展覽背景音播放中' : '展覽背景音已暫停';
+  }
+
+  toggle.addEventListener('click', function () {
+    if (!audio.paused) {
+      audio.pause();
+      playerState.playing = false;
+      saveData(PLAYER_KEY, playerState);
+      setPlaying(false);
+      return;
+    }
+    audio.play().then(function () {
+      playerState.playing = true;
+      saveData(PLAYER_KEY, playerState);
+      setPlaying(true);
+    }).catch(function () {
+      status.textContent = '瀏覽器未允許播放，請再按一次播放。';
+    });
+  });
+
+  volume.addEventListener('input', function () {
+    playerState.volume = Number(volume.value) / 100;
+    audio.volume = playerState.volume;
+    saveData(PLAYER_KEY, playerState);
+  });
+
+  audio.addEventListener('error', function () {
+    toggle.disabled = true;
+    status.textContent = '背景音載入失敗，請稍後再試。';
+  });
+
+  if (playerState.playing) {
+    audio.play().then(function () {
+      setPlaying(true);
+    }).catch(function () {
+      playerState.playing = false;
+      saveData(PLAYER_KEY, playerState);
+      setPlaying(false);
+      status.textContent = '點擊播放，開始聆聽展覽背景音。';
+    });
+  } else {
+    setPlaying(false);
+  }
+})();
+
 /* ---------- 1. 滑動閱讀：捲到畫面時淡入（所有展區）---------- */
 var reveals = document.querySelectorAll('.reveal');
 if ('IntersectionObserver' in window) {
