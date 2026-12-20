@@ -576,7 +576,19 @@ th { background: var(--color-soft); }
   margin: 0.45rem auto;
 }
 
-/* 健康區：米的秘密 */
+/* 健康區：滿版海報與米的秘密 */
+.health-hero {
+  width: 100vw;
+  max-width: none;
+  margin: 0 0 2.5rem;
+  margin-left: calc(50% - 50vw);
+}
+.health-hero img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 0;
+}
 .health-secret-section {
   width: 100%;
   margin: 0 0 2.5rem;
@@ -584,14 +596,39 @@ th { background: var(--color-soft); }
 .health-secret-section > h2 {
   margin: 0 0 1.2rem;
 }
-.health-secret-figure {
-  margin: 0;
-}
-.health-secret-figure img {
-  width: 100%;
-  height: auto;
+.health-mini-exhibit a {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 1.2rem;
+  align-items: center;
+  padding: 1rem;
   border: 2px solid var(--color-main);
   border-radius: 8px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  text-decoration: none;
+}
+.health-mini-exhibit h3 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+.health-mini-exhibit img {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--color-main);
+}
+.health-mini-exhibit span {
+  width: fit-content;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: var(--color-gold);
+  font-weight: 700;
+}
+.health-mini-exhibit a:hover,
+.health-mini-exhibit a:focus-visible {
+  box-shadow: 0 5px 0 var(--color-main);
 }
 
 /* 健康區：專家影片與說明 */
@@ -618,7 +655,7 @@ th { background: var(--color-soft); }
 }
 .cooking-class-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 0.8rem;
 }
 .cooking-class-card {
@@ -627,6 +664,13 @@ th { background: var(--color-soft); }
   border-radius: 8px;
   background: var(--color-soft);
 }
+.cooking-card-one { background: var(--color-soft); }
+.cooking-card-two { background: var(--color-bg); }
+.cooking-card-three { background: var(--color-gold); }
+.cooking-card-four { background: var(--color-main); color: var(--color-bg); }
+.cooking-card-five { background: color-mix(in srgb, var(--color-soft) 70%, var(--color-gold)); }
+.cooking-card-six { background: color-mix(in srgb, var(--color-gold) 65%, var(--color-bg)); }
+.cooking-card-seven { background: var(--color-bg); }
 .cooking-class-card h4 {
   margin: 0 0 0.35rem;
 }
