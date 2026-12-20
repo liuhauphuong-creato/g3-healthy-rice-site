@@ -830,6 +830,17 @@ th { background: var(--color-soft); }
 }
 
 /* 關於本展：問卷結果小展廳 */
+.about-bold-white {
+  color: var(--color-bg);
+  font-weight: 700;
+}
+.about-frame {
+  display: inline-block;
+  padding: 0.35rem 0.8rem;
+  border: 2px solid var(--color-gold);
+  border-radius: var(--radius);
+  background: var(--color-main);
+}
 .survey-mini-exhibit {
   margin-top: 3rem;
   padding-top: 2rem;
