@@ -525,3 +525,19 @@ th { background: var(--color-soft); }
 .home-map-figure figcaption {
   padding: 0.4rem 1.2rem 0;
 }
+
+/* 首頁：文字重點框架 */
+.home-text-frame {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.55rem 0.9rem;
+  border: 2px solid var(--color-main);
+  border-radius: 8px;
+  background: var(--color-soft);
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+.site-footer .home-text-frame {
+  margin: 0.45rem auto;
+}
