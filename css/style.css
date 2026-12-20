@@ -841,6 +841,17 @@ th { background: var(--color-soft); }
   border-radius: var(--radius);
   background: var(--color-main);
 }
+.about-soft-frame {
+  display: inline-block;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--color-soft);
+  border-radius: var(--radius);
+  background: var(--color-main);
+}
+.about-one-line {
+  white-space: nowrap;
+  font-size: clamp(1.1rem, 2vw, 1.65rem);
+}
 .survey-mini-exhibit {
   margin-top: 3rem;
   padding-top: 2rem;
