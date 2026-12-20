@@ -576,6 +576,24 @@ th { background: var(--color-soft); }
   margin: 0.45rem auto;
 }
 
+/* 健康區：米的秘密 */
+.health-secret-section {
+  width: 100%;
+  margin: 0 0 2.5rem;
+}
+.health-secret-section > h2 {
+  margin: 0 0 1.2rem;
+}
+.health-secret-figure {
+  margin: 0;
+}
+.health-secret-figure img {
+  width: 100%;
+  height: auto;
+  border: 2px solid var(--color-main);
+  border-radius: 8px;
+}
+
 /* 健康區：專家影片與說明 */
 .expert-video-grid {
   display: grid;
@@ -589,8 +607,39 @@ th { background: var(--color-soft); }
 .expert-copy {
   margin: 0;
 }
+.expert-copy-wrap {
+  min-width: 0;
+}
+.cooking-class {
+  margin-top: 1.2rem;
+}
+.cooking-class > h3 {
+  margin: 0 0 1rem;
+}
+.cooking-class-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+.cooking-class-card {
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--color-main);
+  border-radius: 8px;
+  background: var(--color-soft);
+}
+.cooking-class-card h4 {
+  margin: 0 0 0.35rem;
+}
+.cooking-class-card ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+.cooking-class-card li {
+  margin: 0.15rem 0;
+}
 @media (max-width: 700px) {
-  .expert-video-grid {
+  .expert-video-grid,
+  .cooking-class-grid {
     grid-template-columns: 1fr;
   }
 }
