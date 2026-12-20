@@ -892,18 +892,21 @@ th { background: var(--color-soft); }
   padding: 0.35rem 0.65rem;
 }
 .sources-page main :is(h2, h3) {
-  border: 1px solid var(--color-gold);
+  border: 3px solid var(--color-gold);
   background: var(--color-soft);
+  box-shadow: 0 4px 0 var(--color-gold);
   width: fit-content;
   max-width: 100%;
 }
 .sources-page main .zone-no {
-  border: 1px solid var(--color-main);
+  border: 3px solid var(--color-main);
+  box-shadow: 0 4px 0 var(--color-main);
 }
 .sources-page main :is(p, li, th, td),
 .sources-page .site-footer p {
-  border: 1px solid var(--color-soft);
+  border: 2px solid var(--color-soft);
   background: var(--color-bg);
+  box-shadow: 0 3px 0 var(--color-soft);
   width: fit-content;
   max-width: 100%;
 }
