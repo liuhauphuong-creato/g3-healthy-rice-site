@@ -891,11 +891,14 @@ th { background: var(--color-soft); }
   color: var(--color-main);
   padding: 0.35rem 0.65rem;
 }
-.sources-page main :is(h2, h3, .zone-no) {
-  border: 1px solid var(--color-main);
+.sources-page main :is(h2, h3) {
+  border: 1px solid var(--color-gold);
   background: var(--color-soft);
   width: fit-content;
   max-width: 100%;
+}
+.sources-page main .zone-no {
+  border: 1px solid var(--color-main);
 }
 .sources-page main :is(p, li, th, td),
 .sources-page .site-footer p {
@@ -903,6 +906,11 @@ th { background: var(--color-soft); }
   background: var(--color-bg);
   width: fit-content;
   max-width: 100%;
+}
+.sources-page .site-footer p {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
 }
 .sources-page .zone-head h1 {
   border: 0;
