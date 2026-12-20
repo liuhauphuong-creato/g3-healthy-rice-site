@@ -601,24 +601,23 @@ th { background: var(--color-soft); }
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   gap: 1.2rem;
   align-items: center;
-  padding: 1rem;
-  border: 2px solid var(--color-main);
-  border-radius: 8px;
-  background: var(--color-bg);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
   color: var(--color-text);
   text-decoration: none;
 }
 .health-mini-exhibit-copy {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
   gap: 0.7rem;
   align-self: start;
   margin-top: 0.45rem;
 }
-.health-mini-exhibit h3 {
+.health-mini-exhibit-copy h2 {
   margin: 0;
-  font-size: 1.5rem;
 }
 .health-mini-exhibit img {
   grid-column: 2;
