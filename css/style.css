@@ -23,10 +23,12 @@ body {
   font-size: 19px;
   line-height: 1.8;
   color: var(--color-text);
-  background:
-    radial-gradient(circle at 12% 18%, color-mix(in srgb, var(--color-soft) 52%, transparent), transparent 32%),
-    radial-gradient(circle at 88% 76%, color-mix(in srgb, var(--color-gold) 16%, transparent), transparent 28%),
-    var(--color-bg);
+  background-color: var(--color-bg);
+  background-image: url("../images/田園.jpg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
   cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg transform='rotate(35 16 16)'%3E%3Cellipse cx='16' cy='16' rx='7' ry='12' fill='%23d8ae48' stroke='%232e4633' stroke-width='2'/%3E%3Cpath d='M10 15c4 2 8 2 12 0' fill='none' stroke='%232e4633' stroke-width='1.5' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E") 16 16, auto;
 }
 
@@ -379,43 +381,27 @@ th { background: var(--color-soft); }
   .origin-story.is-playing .origin-line { transition: none; animation: none; }
 }
 
-/* 首頁：圖片英雄區與立體標題 */
+/* 首頁：完整呈現封面圖片 */
 .home-hero {
   position: relative;
   width: 100vw;
-  min-height: 620px;
-  display: grid;
-  align-items: center;
-  overflow: hidden;
   margin-left: calc(50% - 50vw);
   margin-top: 1rem;
+  overflow: hidden;
   border-radius: 0;
   background: var(--color-main);
-  isolation: isolate;
 }
 .home-hero-image {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
+  position: static;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
+  object-fit: contain;
   object-position: center;
   border-radius: 0;
 }
-.home-hero-shade {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    linear-gradient(90deg, color-mix(in srgb, var(--color-main) 92%, transparent) 0%, color-mix(in srgb, var(--color-main) 72%, transparent) 46%, color-mix(in srgb, var(--color-main) 12%, transparent) 74%),
-    linear-gradient(0deg, color-mix(in srgb, var(--color-main) 32%, transparent), transparent 45%);
-}
+.home-hero-shade,
 .home-hero-content {
-  width: min(620px, 72%);
-  padding: clamp(2rem, 6vw, 4.5rem);
-  color: var(--color-bg);
-  perspective: 900px;
+  display: none;
 }
 .home-hero-eyebrow {
   margin: 0 0 0.8rem;
@@ -462,27 +448,7 @@ th { background: var(--color-soft); }
   box-shadow: 0 5px 16px color-mix(in srgb, var(--color-main) 45%, transparent);
 }
 @media (max-width: 760px) {
-  .home-hero {
-    min-height: 620px;
-    align-items: end;
-  }
-  .home-hero-image { object-position: 58% center; }
-  .home-hero-shade {
-    background:
-      linear-gradient(0deg, color-mix(in srgb, var(--color-main) 96%, transparent) 0%, color-mix(in srgb, var(--color-main) 82%, transparent) 52%, color-mix(in srgb, var(--color-main) 12%, transparent) 82%);
-  }
-  .home-hero-content {
-    width: 100%;
-    padding: 2rem 1.3rem 2.2rem;
-  }
-  .home-hero-title {
-    font-size: clamp(2.7rem, 13vw, 4.3rem);
-    transform: none;
-  }
-  .home-hero-motto { min-height: 4.8em; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .home-hero-title { transform: none; text-shadow: 0 3px 10px var(--color-main); }
+  .home-hero-image { object-position: center; }
 }
 
 /* 首頁：地圖橫向滿版 */
