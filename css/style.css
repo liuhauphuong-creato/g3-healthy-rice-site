@@ -541,3 +541,56 @@ th { background: var(--color-soft); }
 .site-footer .home-text-frame {
   margin: 0.45rem auto;
 }
+
+/* 健康區：文字與標題框架 */
+.health-text-frame {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.55rem 0.9rem;
+  border: 2px solid var(--color-main);
+  border-radius: 8px;
+  background: var(--color-soft);
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+.health-title-frame {
+  background: var(--color-gold);
+  box-shadow: 0 4px 0 var(--color-main);
+}
+.zone-head .health-title-frame {
+  margin-left: auto;
+  margin-right: auto;
+}
+.health-picture-book-link {
+  color: inherit;
+  font-weight: 700;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+.health-picture-book-link:hover,
+.health-picture-book-link:focus-visible {
+  text-decoration-thickness: 3px;
+}
+.site-footer .health-text-frame {
+  margin: 0.45rem auto;
+}
+
+/* 健康區：專家影片與說明 */
+.expert-video-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+.expert-video {
+  margin: 0;
+}
+.expert-copy {
+  margin: 0;
+}
+@media (max-width: 700px) {
+  .expert-video-grid {
+    grid-template-columns: 1fr;
+  }
+}
