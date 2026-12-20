@@ -670,7 +670,7 @@ th { background: var(--color-soft); }
 .cooking-card-four { background: var(--color-main); color: var(--color-bg); }
 .cooking-card-five { background: color-mix(in srgb, var(--color-soft) 70%, var(--color-gold)); }
 .cooking-card-six { background: color-mix(in srgb, var(--color-gold) 65%, var(--color-bg)); }
-.cooking-card-seven { background: var(--color-bg); }
+.cooking-card-seven { background: color-mix(in srgb, var(--color-main) 12%, var(--color-bg)); }
 .cooking-class-card h4 {
   margin: 0 0 0.35rem;
 }
