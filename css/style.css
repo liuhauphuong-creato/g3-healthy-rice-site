@@ -1001,3 +1001,39 @@ th { background: var(--color-soft); }
     width: 100%;
   }
 }
+
+/* 全站鹿光米農場地圖入口 */
+.farm-map-link {
+  position: fixed;
+  bottom: 1rem;
+  left: 1rem;
+  z-index: 21;
+  display: flex;
+  width: 5.5rem;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.4rem 0.25rem;
+  border: 2px solid var(--color-main);
+  border-radius: 999px;
+  background: var(--color-bg);
+  color: var(--color-main);
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none;
+  box-shadow: 0 3px 0 var(--color-gold);
+}
+.farm-map-icon {
+  display: block;
+  width: 3.25rem;
+  height: 3.25rem;
+}
+.farm-map-link:hover { transform: translateY(-2px); }
+.farm-map-link:focus-visible {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 3px;
+}
+@media (max-width: 600px) {
+  .farm-map-link { bottom: 8.5rem; left: 0.6rem; }
+}

@@ -11,6 +11,30 @@ function saveData(key, value) {
   try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* 瀏覽器不允許儲存時就略過 */ }
 }
 
+/* ---------- 全站石虎帶路 ---------- */
+var farmMapLink = document.createElement('a');
+farmMapLink.className = 'farm-map-link';
+farmMapLink.href = 'https://www.google.com/maps/search/?api=1&query=' +
+  encodeURIComponent('No. 24-10號, Ren\'ai Rd, Ruitian Village, Lugu Township, Nantou County, 558');
+farmMapLink.target = '_blank';
+farmMapLink.rel = 'noopener noreferrer';
+farmMapLink.setAttribute('aria-label', '石虎帶路，於 Google 地圖查看鹿光米農場位置');
+farmMapLink.innerHTML =
+  '<svg class="farm-map-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false">' +
+    '<circle cx="32" cy="32" r="30" fill="var(--color-gold)"/>' +
+    '<path d="M13 28 16 11l14 9h4l14-9 3 17c3 15-6 24-19 24S10 43 13 28Z" fill="var(--color-main)"/>' +
+    '<path d="m19 17 8 5-9 3Zm26 0-8 5 9 3Z" fill="var(--color-soft)"/>' +
+    '<path d="M19 34c4-5 8-5 12 0m2 0c4-5 8-5 12 0" fill="none" stroke="var(--color-gold)" stroke-width="3" stroke-linecap="round"/>' +
+    '<ellipse cx="24" cy="33" rx="2" ry="3" fill="var(--color-bg)"/>' +
+    '<ellipse cx="40" cy="33" rx="2" ry="3" fill="var(--color-bg)"/>' +
+    '<path d="M27 41q5-4 10 0l-5 4Z" fill="var(--color-gold)"/>' +
+    '<path d="M32 45v2m-5-1q5 4 10 0" fill="none" stroke="var(--color-bg)" stroke-width="1.8" stroke-linecap="round"/>' +
+    '<circle cx="17" cy="36" r="1.4" fill="var(--color-gold)"/>' +
+    '<circle cx="47" cy="36" r="1.4" fill="var(--color-gold)"/>' +
+  '</svg>' +
+  '<span>石虎帶路</span>';
+document.body.appendChild(farmMapLink);
+
 /* ---------- 全站展覽背景音 ---------- */
 (function () {
   var PLAYER_KEY = 'g3-exhibit-music';
