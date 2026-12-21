@@ -32,78 +32,110 @@
       <h1>田邊的鄰居們</h1>
       <p class="hook">田邊住著誰？</p>
     </header>
-    <section class="reveal">
-      <p>因為田埂留了草、不用毒鳥的方法，農場常有「農田好朋友」來拜訪：獼猴、山羌、野兔、麝香貓（白鼻心）、白鷺鷥。</p>
-      <p>點開每張卡片的「為什麼要愛護牠們？」</p>
+    <section class="reveal neighbors-intro">
+      <p>田邊住著哪些鄰居？這八張卡帶你認識牠們，也看看牠們在生態裡扮演的角色。</p>
+      <p>按下圖片翻面，看看保護牠們的理由。</p>
     </section>
     <section>
       <div class="neighbors">
-        <article class="nb reveal">
-          <img src="images/formosan-macaque.jpg" alt="兩隻臺灣獼猴坐在岩石上互相理毛" loading="lazy">
-          <div class="nb-body">
-            <h3>臺灣獼猴</h3>
-            <details><summary>為什麼要愛護牠們？</summary><p>【待補】請訪談農場：獼猴會到田邊做什麼？農場怎麼和牠們相處？</p></details>
-            <p class="credit">攝於臺北市立動物園。KaurJmeb，CC BY-SA 2.0</p>
-          </div>
-        </article>
-        <article class="nb reveal">
-          <img src="images/formosan-muntjac.jpg" alt="三隻山羌在林地間覓食" loading="lazy">
-          <div class="nb-body">
-            <h3>山羌</h3>
-            <details><summary>為什麼要愛護牠們？</summary><p>田埂留下的草叢，讓膽小的山羌有地方躲藏、找東西吃。</p></details>
-            <p class="credit">攝於臺北市立動物園。KaurJmeb，CC BY-SA 2.0</p>
-          </div>
-        </article>
-        <article class="nb reveal">
-          <div class="draw">【待補】手繪插畫卡</div>
-          <div class="nb-body">
-            <h3>野兔</h3>
-            <details><summary>為什麼要愛護牠們？</summary><p>【待補】請依提案「手繪插畫卡」畫一隻野兔，或放農場拍到的照片。</p></details>
-            
-          </div>
-        </article>
-        <article class="nb reveal">
-          <img src="images/masked-palm-civet.jpg" alt="白鼻心趴在岩洞口，臉上有白色條紋" loading="lazy">
-          <div class="nb-body">
-            <h3>白鼻心（麝香貓）</h3>
-            <details><summary>為什麼要愛護牠們？</summary><p>晚上才出來活動，會吃小動物和果實。【待補】請補上牠和稻田的關係。</p></details>
-            <p class="credit">攝於臺北市立動物園。Flickr，CC BY-SA 2.0（作者待補）</p>
-          </div>
-        </article>
-        <article class="nb reveal">
-          <img src="images/cattle-egret.jpg" alt="幾隻白色鷺鷥跟在耕田的曳引機後面" loading="lazy">
-          <div class="nb-body">
-            <h3>白鷺鷥</h3>
-            <details><summary>為什麼要愛護牠們？</summary><p>農人翻土時，牠們跟在後面找蟲吃，是田裡的好幫手。</p></details>
-            <p class="credit">示意照片（攝於印度）。PJeganathan，CC BY-SA 4.0</p>
-          </div>
-        </article>
-        <article class="nb reveal">
-          <img src="images/cattle-egret.jpg" alt="幾隻白色鷺鷥跟在耕田的曳引機後面" loading="lazy">
-          <div class="nb-body">
-            <h3>白鷺鷥</h3>
-            <details><summary>為什麼要愛護牠們？</summary><p>農人翻土時，牠們跟在後面找蟲吃，是田裡的好幫手。</p></details>
-            <p class="credit">示意照片（攝於印度）。PJeganathan，CC BY-SA 4.0</p>
-          </div>
-        </article>
-        <article class="nb reveal">
-          <img src="images/cattle-egret.jpg" alt="幾隻白色鷺鷥跟在耕田的曳引機後面" loading="lazy">
-          <div class="nb-body">
-            <h3>白鷺鷥</h3>
-            <details><summary>為什麼要愛護牠們？</summary><p>農人翻土時，牠們跟在後面找蟲吃，是田裡的好幫手。</p></details>
-            <p class="credit">示意照片（攝於印度）。PJeganathan，CC BY-SA 4.0</p>
-          </div>
-        </article>
-        <article class="nb reveal">
-          <img src="images/leopard-cat-specimen.jpg" alt="石虎標本側身照" loading="lazy">
-          <div class="nb-body">
-            <h3>石虎（待查證）</h3>
-            <details><summary>為什麼要愛護牠們？</summary><p>石虎吃老鼠。不用老鼠藥，石虎才不會吃到中毒的老鼠。【待查證】農場是否曾記錄到石虎？</p></details>
-            <p class="credit">標本照。氏子，CC BY-SA 4.0</p>
-          </div>
-        </article>
+        <button class="nb flip neighbor-flip reveal" type="button" aria-pressed="false" aria-label="臺灣獼猴：按一下翻面查看保護牠的原因">
+          <span class="flip-inner">
+            <span class="flip-front">
+              <img src="images/formosan-macaque.jpg" alt="兩隻臺灣獼猴坐在岩石上互相理毛" loading="lazy">
+              <span class="flip-title">臺灣獼猴</span>
+            </span>
+            <span class="flip-back">
+              <strong>為什麼要保護臺灣獼猴？</strong>
+              <span>獼猴是雜食性動物，會吃果實、嫩葉和昆蟲，也可能取食農作物。了解牠的習性、妥善管理食物並保持距離，有助減少人猴衝突。</span>
+            </span>
+          </span>
+        </button>
+        <button class="nb flip neighbor-flip reveal" type="button" aria-pressed="false" aria-label="山羌：按一下翻面查看保護牠的原因">
+          <span class="flip-inner">
+            <span class="flip-front">
+              <img src="images/formosan-muntjac.jpg" alt="三隻山羌在林地間覓食" loading="lazy">
+              <span class="flip-title">山羌</span>
+            </span>
+            <span class="flip-back">
+              <strong>為什麼要保護山羌？</strong>
+              <span>山羌以植物為食。田埂草叢能提供躲藏和活動空間；維持棲地多樣，能讓野生動物有地方生活。鹿光米農場是否有牠的紀錄，仍需確認。</span>
+            </span>
+          </span>
+        </button>
+        <button class="nb flip neighbor-flip reveal" type="button" aria-pressed="false" aria-label="野兔：按一下翻面查看保護牠的原因">
+          <span class="flip-inner">
+            <span class="flip-front">
+              <img src="images/3-5-1.png" alt="一隻野兔蹲在草叢中" loading="lazy">
+              <span class="flip-title">野兔</span>
+            </span>
+            <span class="flip-back">
+              <strong>為什麼要保護野兔？</strong>
+              <span>野兔以植物為食，並不是捕食稻田害蟲的天敵。保留田埂草叢，能提供牠躲藏與活動的空間，也讓農田保有多樣的生命。</span>
+            </span>
+          </span>
+        </button>
+        <button class="nb flip neighbor-flip reveal" type="button" aria-pressed="false" aria-label="白鼻心：按一下翻面查看保護牠的原因">
+          <span class="flip-inner">
+            <span class="flip-front">
+              <img src="images/3-6.png" alt="白鼻心坐在岩石上，臉上有白色條紋" loading="lazy">
+              <span class="flip-title">白鼻心</span>
+            </span>
+            <span class="flip-back">
+              <strong>為什麼要保護白鼻心？</strong>
+              <span>白鼻心是夜行性的雜食動物，會吃果實和小型動物。保留植被與棲地，能維持牠的生活空間；農場附近是否有牠的紀錄，仍需確認。</span>
+            </span>
+          </span>
+        </button>
+        <button class="nb flip neighbor-flip reveal" type="button" aria-pressed="false" aria-label="猛禽：按一下翻面查看保護牠的原因">
+          <span class="flip-inner">
+            <span class="flip-front">
+              <img src="images/3-2-1.png" alt="一隻猛禽展開雙翼在空中飛翔" loading="lazy">
+              <span class="flip-title">猛禽（老鷹）</span>
+            </span>
+            <span class="flip-back">
+              <strong>為什麼要保護猛禽？</strong>
+              <span>猛禽會捕食鼠類等小動物，是食物網的一環。避免使用鼠藥，有助降低野生動物誤食毒餌或中毒獵物的風險；農場是否有猛禽紀錄，仍需確認。</span>
+            </span>
+          </span>
+        </button>
+        <button class="nb flip neighbor-flip reveal" type="button" aria-pressed="false" aria-label="獨角仙：按一下翻面查看保護牠的原因">
+          <span class="flip-inner">
+            <span class="flip-front">
+              <img src="images/3-1-1.png" alt="一隻獨角仙停在樹幹上" loading="lazy">
+              <span class="flip-title">獨角仙</span>
+            </span>
+            <span class="flip-back">
+              <strong>為什麼要保護獨角仙？</strong>
+              <span>獨角仙幼蟲在腐植質中成長，成蟲會吸食樹液和熟果；牠不是稻田害蟲的天敵。保留樹木和自然環境，能維護牠的生活空間。</span>
+            </span>
+          </span>
+        </button>
+        <button class="nb flip neighbor-flip reveal" type="button" aria-pressed="false" aria-label="白鷺鷥：按一下翻面查看保護牠的原因">
+          <span class="flip-inner">
+            <span class="flip-front">
+              <img src="images/3-4-1.png" alt="一隻白鷺鷥飛過綠色稻田上方" loading="lazy">
+              <span class="flip-title">白鷺鷥</span>
+            </span>
+            <span class="flip-back">
+              <strong>為什麼要保護白鷺鷥？</strong>
+              <span>白鷺鷥會在水田和草地覓食，吃昆蟲、魚蝦等小動物。牠是田間生態的一員；友善耕作與減少干擾，能讓野生動物有安全覓食的空間。</span>
+            </span>
+          </span>
+        </button>
+        <button class="nb flip neighbor-flip reveal" type="button" aria-pressed="false" aria-label="石虎：按一下翻面查看保護牠的原因">
+          <span class="flip-inner">
+            <span class="flip-front">
+              <img src="images/3-3.png" alt="一隻石虎站在綠色草叢中" loading="lazy">
+              <span class="flip-title">石虎</span>
+            </span>
+            <span class="flip-back">
+              <strong>為什麼要保護石虎？</strong>
+              <span>石虎會捕食鼠類等小動物，是食物網中的掠食者，也可能協助控制鼠類。避免使用鼠藥能降低牠誤食毒餌或中毒獵物的風險；農場是否有石虎紀錄仍待確認。</span>
+            </span>
+          </span>
+        </button>
       </div>
-      <p class="note">照片多為動物園或外地拍攝的示意照；提案註明「動植物依確認結果繪製」，請以農場確認的物種為準。</p>
+      <p class="note"></p>
     </section>
     <section class="reveal">
       <div class="kcard">
