@@ -1064,7 +1064,76 @@ th { background: var(--color-soft); }
   font-size: clamp(1.45rem, 3.2vw, 2rem);
   font-weight: 700;
   line-height: 1.5;
-  color: var(--color-main);
-  -webkit-text-stroke: 1px var(--color-gold);
-  paint-order: stroke fill;
+  color: #fff;
+}
+
+/* 田邊鄰居頁：標題與導言加上綠色框 */
+.neighbors-page .zone-head h1,
+.neighbors-page .zone-head .hook,
+.neighbors-page .neighbors-intro p {
+  background: var(--color-main);
+  color: #fff;
+  border: 2px solid var(--color-main);
+  border-radius: 12px;
+  padding: 0.45rem 0.9rem;
+  text-shadow: none;
+}
+
+.neighbors-page .zone-head h1 {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.neighbors-page .zone-no {
+  display: block;
+  width: fit-content;
+  margin: 0 auto;
+}
+
+.neighbors-page .zone-head .hook,
+.neighbors-page .neighbors-intro p {
+  width: fit-content;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.neighbors-text-frame {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 2rem auto 1rem;
+  padding: 0.45rem 0.9rem;
+  background: var(--color-main);
+  color: #fff;
+  border: 2px solid var(--color-main);
+  border-radius: 12px;
+  text-align: center;
+  text-shadow: none;
+}
+
+/* 回到生活頁：標題與副標使用綠框白字 */
+.table-page .zone-head h1,
+.table-page .zone-head .hook,
+.table-page main > section:not(.screen) h2,
+.table-page .screen-text h2 {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0.45rem 0.9rem;
+  background: var(--color-main);
+  color: #fff;
+  border: 2px solid var(--color-main);
+  border-radius: 12px;
+  text-align: center;
+  text-shadow: none;
+}
+
+.table-page .zone-no {
+  display: block;
+  width: fit-content;
+  margin: 0 auto;
 }
