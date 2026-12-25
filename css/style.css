@@ -1090,6 +1090,8 @@ th { background: var(--color-soft); }
 
 .neighbors-page .zone-head h1 {
   display: block;
+  width: fit-content;
+  max-width: 100%;
   margin-left: auto;
   margin-right: auto;
 }
@@ -1122,6 +1124,146 @@ th { background: var(--color-soft); }
   text-shadow: none;
 }
 
+.ecology-icon-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.2rem;
+}
+
+.ecology-icon-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1rem 0.8rem;
+  border: 2px solid var(--color-main);
+  border-radius: 18px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+
+.ecology-icon-card strong {
+  color: var(--color-main);
+  line-height: 1.5;
+}
+
+.ecology-icon-card > span:last-child {
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+.ecology-icon {
+  width: min(112px, 70%);
+  height: auto;
+  transition: transform 0.25s ease;
+}
+
+.ecology-icon-card:hover .ecology-icon,
+.ecology-icon-card:focus-visible .ecology-icon,
+.ecology-icon-card.is-greeting .ecology-icon {
+  transform: translateY(-4px) rotate(-2deg);
+}
+
+.ecology-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ecology-blink 4.8s infinite;
+}
+
+.ecology-greeting {
+  position: absolute;
+  z-index: 2;
+  top: -0.8rem;
+  left: 50%;
+  width: max-content;
+  max-width: 92%;
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  background: var(--color-gold);
+  color: var(--color-main);
+  font-size: 0.82rem;
+  font-weight: 700;
+  opacity: 0;
+  transform: translate(-50%, 6px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+}
+
+.ecology-icon-card.is-greeting .ecology-greeting {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.ecology-icon-card:focus-visible {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+@keyframes ecology-blink {
+  0%, 42%, 46%, 100% { transform: scaleY(1); }
+  44% { transform: scaleY(0.08); }
+}
+
+@media (max-width: 760px) {
+  .ecology-icon-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 430px) {
+  .ecology-icon-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ecology-eye,
+  .ecology-icon,
+  .ecology-greeting {
+    animation: none;
+    transition: none;
+  }
+}
+
+.grass-side-layout {
+  display: grid;
+  grid-template-columns: 6fr 4fr;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.grass-side-photo {
+  margin: 0;
+}
+
+.grass-side-photo img {
+  display: block;
+  width: 100%;
+  max-height: 420px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.grass-side-text h3 {
+  margin-top: 0;
+}
+
+@media (max-width: 760px) {
+  .grass-side-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .grass-side-text h3 {
+    margin-top: 0.6rem;
+  }
+}
+
 /* 回到生活頁：標題與副標使用綠框白字 */
 .table-page .zone-head h1,
 .table-page .zone-head .hook,
@@ -1145,4 +1287,186 @@ th { background: var(--color-soft); }
   display: block;
   width: fit-content;
   margin: 0 auto;
+}
+
+.life-journey {
+  margin-top: 1.2rem;
+}
+
+.life-stops {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.life-stop {
+  min-height: 3.2rem;
+  padding: 0.55rem 0.65rem;
+  border: 2px solid var(--color-main);
+  border-radius: 12px;
+  background: var(--color-bg);
+  color: var(--color-main);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.life-stop[aria-pressed="true"] {
+  background: var(--color-main);
+  color: var(--color-bg);
+}
+
+.life-stop:focus-visible {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+.life-progress {
+  height: 0.55rem;
+  margin-top: 1rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--color-soft);
+}
+
+.life-progress span {
+  display: block;
+  width: 25%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-gold);
+  transition: width 0.25s ease;
+}
+
+.life-step-count {
+  margin: 0.4rem 0 0.8rem;
+  color: var(--color-main);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: right;
+}
+
+.life-story {
+  padding: 0.2rem 0.3rem;
+}
+
+.life-story p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 600px) {
+  .life-stops {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .life-progress span {
+    transition: none;
+  }
+}
+
+.table-game {
+  margin-top: 1.2rem;
+  padding: 1rem;
+  border: 2px solid var(--color-main);
+  border-radius: 18px;
+  background: var(--color-bg);
+}
+
+.table-game-progress {
+  height: 0.6rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--color-soft);
+}
+
+.table-game-progress span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-gold);
+  transition: width 0.25s ease;
+}
+
+.table-game-status {
+  margin: 0.45rem 0 1rem;
+  color: var(--color-main);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: right;
+}
+
+.table-game-stage h3 {
+  margin-top: 0;
+}
+
+.table-game-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.6rem;
+}
+
+.table-game-choice {
+  min-height: 3.2rem;
+  padding: 0.6rem 0.8rem;
+  border: 2px solid var(--color-main);
+  border-radius: 12px;
+  background: var(--color-bg);
+  color: var(--color-main);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.table-game-choice:hover,
+.table-game-choice[aria-pressed="true"] {
+  background: var(--color-soft);
+}
+
+.table-game-choice:disabled:not([aria-pressed="true"]) {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.table-game-choice:focus-visible,
+.table-game-next:focus-visible {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+.table-game-story {
+  margin-top: 1rem;
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  background: var(--color-soft);
+}
+
+.table-game-story p {
+  margin-top: 0;
+}
+
+.table-game-complete {
+  margin: 0;
+  padding: 1rem;
+  border-radius: 12px;
+  background: var(--color-soft);
+  color: var(--color-main);
+  font-weight: 700;
+  text-align: center;
+}
+
+.table-game-complete p {
+  margin-top: 0;
+}
+
+.table-game-restart {
+  color: var(--color-main);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .table-game-progress span {
+    transition: none;
+  }
 }

@@ -351,6 +351,20 @@ document.querySelectorAll('.flip').forEach(function (card) {
   });
 });
 
+/* ---------- 田邊鄰居：動物 ICON 打招呼與眨眼 ---------- */
+document.querySelectorAll('.ecology-icon-card').forEach(function (card) {
+  var greetingTimer;
+  card.addEventListener('click', function () {
+    card.classList.remove('is-greeting');
+    void card.offsetWidth;
+    card.classList.add('is-greeting');
+    window.clearTimeout(greetingTimer);
+    greetingTimer = window.setTimeout(function () {
+      card.classList.remove('is-greeting');
+    }, 2800);
+  });
+});
+
 /* ---------- 4. 稻穀的旅程（04 日光溫室曬穀）---------- */
 var journey = document.getElementById('journey');
 if (journey) {
@@ -461,6 +475,81 @@ document.querySelectorAll('.meal-btn').forEach(function (b, _, all) {
     document.getElementById('meal-tip').textContent = b.dataset.tip;
   });
 });
+
+/* ---------- 回到生活：米飯回家路 ---------- */
+var lifeJourney = document.getElementById('life-journey');
+if (lifeJourney) {
+  var lifeStops = lifeJourney.querySelectorAll('.life-stop');
+  var lifeStepCount = document.getElementById('life-step-count');
+  var lifeProgressBar = document.getElementById('life-progress-bar');
+  lifeStops.forEach(function (stop, index) {
+    stop.addEventListener('click', function () {
+      lifeStops.forEach(function (item, itemIndex) {
+        var active = itemIndex === index;
+        item.setAttribute('aria-pressed', active ? 'true' : 'false');
+        lifeJourney.querySelector('#life-story-' + itemIndex).hidden = !active;
+      });
+      lifeStepCount.textContent = '第 ' + (index + 1) + ' 站，共 ' + lifeStops.length + ' 站';
+      lifeProgressBar.style.width = ((index + 1) / lifeStops.length * 100) + '%';
+    });
+  });
+}
+
+/* ---------- 回到生活：餐桌珍惜任務 ---------- */
+var tableGame = document.getElementById('table-game');
+if (tableGame) {
+  var gameStages = tableGame.querySelectorAll('.table-game-stage');
+  var gameStatus = document.getElementById('table-game-status');
+  var gameProgressBar = document.getElementById('table-game-progress-bar');
+  var gameComplete = document.getElementById('table-game-complete');
+  var completedGameStages = 0;
+  var gameRestart = tableGame.querySelector('.table-game-restart');
+
+  gameStages.forEach(function (stage, stageIndex) {
+    var choices = stage.querySelectorAll('.table-game-choice');
+    var story = stage.querySelector('.table-game-story');
+    stage.hidden = stageIndex !== 0;
+    story.hidden = true;
+    choices.forEach(function (choice) {
+      choice.addEventListener('click', function () {
+        choices.forEach(function (item) {
+          item.disabled = true;
+          item.setAttribute('aria-pressed', item === choice ? 'true' : 'false');
+        });
+        completedGameStages++;
+        story.hidden = false;
+        gameStatus.textContent = '完成 ' + completedGameStages + ' / ' + gameStages.length + ' 個任務';
+        gameProgressBar.style.width = (completedGameStages / gameStages.length * 100) + '%';
+      });
+    });
+
+    stage.querySelector('.table-game-next').addEventListener('click', function () {
+      stage.hidden = true;
+      if (stageIndex + 1 < gameStages.length) {
+        gameStages[stageIndex + 1].hidden = false;
+        gameStatus.textContent = '完成 ' + completedGameStages + ' / ' + gameStages.length + ' 個任務，繼續下一關';
+      } else {
+        gameComplete.hidden = false;
+        gameStatus.textContent = '完成 ' + completedGameStages + ' / ' + gameStages.length + ' 個任務，全部過關！';
+      }
+    });
+  });
+
+  gameRestart.addEventListener('click', function () {
+    completedGameStages = 0;
+    gameStages.forEach(function (stage, index) {
+      stage.hidden = index !== 0;
+      stage.querySelector('.table-game-story').hidden = true;
+      stage.querySelectorAll('.table-game-choice').forEach(function (choice) {
+        choice.disabled = false;
+        choice.removeAttribute('aria-pressed');
+      });
+    });
+    gameComplete.hidden = true;
+    gameProgressBar.style.width = '0';
+    gameStatus.textContent = '還沒開始，完成 0 / ' + gameStages.length + ' 個任務';
+  });
+}
 
 /* ---------- 8. 我的一碗飯：白米與糙米混煮（06 健康區）---------- */
 /* 數值：一碗 160 g，國健署資料 */
