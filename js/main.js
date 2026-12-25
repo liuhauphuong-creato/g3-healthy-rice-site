@@ -351,6 +351,20 @@ document.querySelectorAll('.flip').forEach(function (card) {
   });
 });
 
+/* ---------- 田邊鄰居：動物 ICON 打招呼與眨眼 ---------- */
+document.querySelectorAll('.ecology-icon-card').forEach(function (card) {
+  var greetingTimer;
+  card.addEventListener('click', function () {
+    card.classList.remove('is-greeting');
+    void card.offsetWidth;
+    card.classList.add('is-greeting');
+    window.clearTimeout(greetingTimer);
+    greetingTimer = window.setTimeout(function () {
+      card.classList.remove('is-greeting');
+    }, 2800);
+  });
+});
+
 /* ---------- 4. 稻穀的旅程（04 日光溫室曬穀）---------- */
 var journey = document.getElementById('journey');
 if (journey) {
