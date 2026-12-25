@@ -1470,3 +1470,23 @@ th { background: var(--color-soft); }
     transition: none;
   }
 }
+
+.neighbors-video-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.neighbors-video-summary {
+  margin: 0;
+  padding: 1rem 1.2rem;
+  border-radius: var(--radius);
+  background: var(--color-soft);
+}
+
+@media (max-width: 760px) {
+  .neighbors-video-layout {
+    grid-template-columns: 1fr;
+  }
+}
