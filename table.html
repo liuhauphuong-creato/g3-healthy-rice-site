@@ -32,25 +32,6 @@
       <h1>回到自己的生活</h1>
       <p class="hook">這碗米，怎麼回到你的餐桌？</p>
     </header>
-    <section class="reveal table-life-questions" aria-label="展區核心問題">
-      <article class="kcard">
-        <h2>什麼是「回到自己的生活」？</h2>
-        <p>走出展區，我們也回到了自己的生活。方才看過的一方方水田、一道道農事，似乎留在身後了，其實它們每天都與我們相見，就在那一碗熱騰騰的白飯裡。</p>
-        <p>還記得那片土地嗎？水從田間緩緩流過，秧苗一行行站穩了腳。農人彎著腰，隨著節氣插秧、巡水、除草，也隨時留意天色。田裡不只有稻子，還有蛙鳴、蟲影、飛鳥與野草，各種生命在這裡相遇，彼此牽連。土地養育稻穀，也收容了許多我們未曾細看的鄰居。</p>
-        <p>到了收成時節，金黃的穀粒鋪滿曬穀場。烈日下，耙子來回翻動，一遍又一遍，讓稻穀均勻曬乾。午後烏雲一起，又得趕忙收穀。一粒米走到我們面前，要經過漫長的日子，也要經過許多雙手的照顧。</p>
-        <p>所以，離開這裡時，希望你帶走的不只是一個品牌的名字，還有幾個可以放在心上的問題：這碗米從哪裡來？是誰種的？他耕作的那片田，如今是什麼模樣？</p>
-        <p>答案或許能改變我們的一些選擇。買米時，多看一眼產地與生產者；煮飯時，估量家人的食量；盛飯時，吃多少添多少；剩下的飯菜，妥善保存，再好好享用。這些事情很小，卻是每個人都做得到的珍惜。</p>
-        <p>我們未必都會下田，但每一次選擇、每一頓飯，都和農田有著連結。願我們吃得安心，也懂得感謝；享受米飯香甜的時候，也關心種稻的人能否安穩生活，田間的生命能否繼續棲息。</p>
-        <p>今晚端起飯碗時，不妨慢一點，細細嚼出米的滋味。讓展區裡認識的故事，在自家的餐桌上，繼續說下去。</p>
-      </article>
-      <article class="kcard">
-        <h2>鹿光米與「回到自己的生活」有什麼關係？</h2>
-        <p>鹿光米的故事還沒有結束。它不是靜靜躺在展示櫃裡的最後一粒米，而是能走進日常的一碗飯：早晨的一碗熱粥，中午打開便當時的飯香，晚上與家人圍坐分享的溫暖。</p>
-        <p>鹿光米來自鹿谷鄉瑞田村。農場以友善耕作的方式照顧土地，也關心田間生態。當我們把這碗米帶回生活，看見的便不只是米粒的色澤與香氣，還有孕育它的水土、棲息其間的生命，以及耕作者付出的心力。</p>
-        <p>我們能做的，就從吃飯開始。選米時，以行動支持重視環境的耕作；煮飯前，想想今天有幾個人吃、各吃多少；配上當季蔬菜與家常菜餚，好好品嚐米的滋味。吃不完的飯，趁新鮮分裝冷藏或冷凍，下一餐再做成炒飯或熱粥。</p>
-        <p>一個小小的選擇，一次用心的料理，都能讓珍惜變得具體。願每一粒米，不辜負土地的養育，也不辜負種田人的辛勞。下次端起飯碗時，記得那片田，也好好吃完眼前這一碗飯。</p>
-      </article>
-    </section>
     <section class="reveal">
       <h2>小測驗：你逛得夠仔細嗎？</h2>
       <div class="panel" id="quiz">
@@ -68,6 +49,98 @@
         <iframe src="https://www.youtube.com/embed/NUptXMtcinY" title="鹿光米農場的一年來的生活點滴（YouTube）" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
       </div>
       <p class="note">影片來源：第三組　廖厚芳、鄭安倫、武伯大、何如欣</p>
+    </section>
+
+    <section class="reveal table-life-questions" aria-label="展區核心問題">
+      <article class="kcard">
+        <h2>什麼是「回到自己的生活」？</h2>
+        <p>一碗飯從田裡走到餐桌，會經過哪些風景？點選下面的站點，一起走一趟「米飯回家路」。</p>
+        <div class="life-journey" id="life-journey">
+          <div class="life-stops" role="group" aria-label="米飯回家路站點">
+            <button class="life-stop" type="button" data-life-step="0" aria-controls="life-story-0" aria-pressed="true">田裡相遇</button>
+            <button class="life-stop" type="button" data-life-step="1" aria-controls="life-story-1" aria-pressed="false">稻穀收成</button>
+            <button class="life-stop" type="button" data-life-step="2" aria-controls="life-story-2" aria-pressed="false">把珍惜帶回家</button>
+            <button class="life-stop" type="button" data-life-step="3" aria-controls="life-story-3" aria-pressed="false">餐桌上的連結</button>
+          </div>
+          <div class="life-progress" aria-hidden="true"><span id="life-progress-bar"></span></div>
+          <p class="life-step-count" id="life-step-count" aria-live="polite">第 1 站，共 4 站</p>
+          <div class="life-story" id="life-story-0">
+            <p>走出展區，我們也回到了自己的生活。方才看過的一方方水田、一道道農事，似乎留在身後了，其實它們每天都與我們相見，就在那一碗熱騰騰的白飯裡。</p>
+            <p>還記得那片土地嗎？水從田間緩緩流過，秧苗一行行站穩了腳。農人彎著腰，隨著節氣插秧、巡水、除草，也隨時留意天色。田裡不只有稻子，還有蛙鳴、蟲影、飛鳥與野草，各種生命在這裡相遇，彼此牽連。土地養育稻穀，也收容了許多我們未曾細看的鄰居。</p>
+          </div>
+          <div class="life-story" id="life-story-1" hidden>
+            <p>到了收成時節，金黃的穀粒鋪滿曬穀場。烈日下，耙子來回翻動，一遍又一遍，讓稻穀均勻曬乾。午後烏雲一起，又得趕忙收穀。一粒米走到我們面前，要經過漫長的日子，也要經過許多雙手的照顧。</p>
+            <p>所以，離開這裡時，希望你帶走的不只是一個品牌的名字，還有幾個可以放在心上的問題：這碗米從哪裡來？是誰種的？他耕作的那片田，如今是什麼模樣？</p>
+          </div>
+          <div class="life-story" id="life-story-2" hidden>
+            <p>答案或許能改變我們的一些選擇。買米時，多看一眼產地與生產者；煮飯時，估量家人的食量；盛飯時，吃多少添多少；剩下的飯菜，妥善保存，再好好享用。這些事情很小，卻是每個人都做得到的珍惜。</p>
+          </div>
+          <div class="life-story" id="life-story-3" hidden>
+            <p>我們未必都會下田，但每一次選擇、每一頓飯，都和農田有著連結。願我們吃得安心，也懂得感謝；享受米飯香甜的時候，也關心種稻的人能否安穩生活，田間的生命能否繼續棲息。</p>
+            <p>今晚端起飯碗時，不妨慢一點，細細嚼出米的滋味。讓展區裡認識的故事，在自家的餐桌上，繼續說下去。</p>
+          </div>
+        </div>
+      </article>
+      <article class="kcard">
+        <h2>鹿光米與「回到自己的生活」有什麼關係？</h2>
+        <p>準備好完成四個餐桌任務了嗎？每一關選一個最貼近你的答案，就能解鎖一段鹿光米的故事。</p>
+        <div class="table-game" id="table-game">
+          <div class="table-game-progress" aria-hidden="true"><span id="table-game-progress-bar"></span></div>
+          <p class="table-game-status" id="table-game-status" aria-live="polite">還沒開始，完成 0 / 4 個任務</p>
+          <section class="table-game-stage" data-game-stage="0">
+            <h3>任務一：米飯在你生活的哪個時刻？</h3>
+            <div class="table-game-choices" role="group" aria-label="選擇一個用餐時刻">
+              <button class="table-game-choice" type="button">早晨熱粥</button>
+              <button class="table-game-choice" type="button">午餐便當</button>
+              <button class="table-game-choice" type="button">晚餐分享</button>
+            </div>
+            <div class="table-game-story">
+              <p>鹿光米的故事還沒有結束。它不是靜靜躺在展示櫃裡的最後一粒米，而是能走進日常的一碗飯：早晨的一碗熱粥，中午打開便當時的飯香，晚上與家人圍坐分享的溫暖。</p>
+              <button class="btn table-game-next" type="button">下一個任務</button>
+            </div>
+          </section>
+          <section class="table-game-stage" data-game-stage="1">
+            <h3>任務二：一碗米背後，還有哪些故事？</h3>
+            <div class="table-game-choices" role="group" aria-label="選擇你想認識的米飯故事">
+              <button class="table-game-choice" type="button">孕育米的水土</button>
+              <button class="table-game-choice" type="button">田間棲息的生命</button>
+              <button class="table-game-choice" type="button">耕作者的心力</button>
+            </div>
+            <div class="table-game-story">
+              <p>鹿光米來自鹿谷鄉瑞田村。農場以友善耕作的方式照顧土地，也關心田間生態。當我們把這碗米帶回生活，看見的便不只是米粒的色澤與香氣，還有孕育它的水土、棲息其間的生命，以及耕作者付出的心力。</p>
+              <button class="btn table-game-next" type="button">下一個任務</button>
+            </div>
+          </section>
+          <section class="table-game-stage" data-game-stage="2">
+            <h3>任務三：選一個你願意做的小行動</h3>
+            <div class="table-game-choices" role="group" aria-label="選擇一個珍惜米飯的行動">
+              <button class="table-game-choice" type="button">挑選重視環境的米</button>
+              <button class="table-game-choice" type="button">依食量煮飯、盛飯</button>
+              <button class="table-game-choice" type="button">妥善保存剩飯</button>
+            </div>
+            <div class="table-game-story">
+              <p>我們能做的，就從吃飯開始。選米時，以行動支持重視環境的耕作；煮飯前，想想今天有幾個人吃、各吃多少；配上當季蔬菜與家常菜餚，好好品嚐米的滋味。吃不完的飯，趁新鮮分裝冷藏或冷凍，下一餐再做成炒飯或熱粥。</p>
+              <button class="btn table-game-next" type="button">下一個任務</button>
+            </div>
+          </section>
+          <section class="table-game-stage" data-game-stage="3">
+            <h3>任務四：把一份心意帶上餐桌</h3>
+            <div class="table-game-choices" role="group" aria-label="選擇你想帶回餐桌的心意">
+              <button class="table-game-choice" type="button">感謝土地的養育</button>
+              <button class="table-game-choice" type="button">記得種田人的辛勞</button>
+              <button class="table-game-choice" type="button">珍惜眼前這碗飯</button>
+            </div>
+            <div class="table-game-story">
+              <p>一個小小的選擇，一次用心的料理，都能讓珍惜變得具體。願每一粒米，不辜負土地的養育，也不辜負種田人的辛勞。下次端起飯碗時，記得那片田，也好好吃完眼前這一碗飯。</p>
+              <button class="btn table-game-next" type="button">完成任務</button>
+            </div>
+          </section>
+          <div class="table-game-complete" id="table-game-complete" hidden>
+            <p>四個任務都完成了！下次端起飯碗時，記得這段從土地走到餐桌的故事。</p>
+            <button class="btn table-game-restart" type="button">再玩一次</button>
+          </div>
+        </div>
+      </article>
     </section>
 
     <section class="reveal">
