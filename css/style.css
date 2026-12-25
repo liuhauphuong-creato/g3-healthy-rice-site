@@ -1485,6 +1485,28 @@ th { background: var(--color-soft); }
   background: var(--color-soft);
 }
 
+.neighbors-video-summary h3 {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 0.6rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: var(--color-gold);
+  color: var(--color-main);
+  font-size: 1rem;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.neighbors-video-summary p {
+  margin: 0;
+}
+
+.neighbors-video-summary.kcard::before {
+  content: none;
+}
+
 @media (max-width: 760px) {
   .neighbors-video-layout {
     grid-template-columns: 1fr;
