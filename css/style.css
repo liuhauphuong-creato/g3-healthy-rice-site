@@ -1090,6 +1090,8 @@ th { background: var(--color-soft); }
 
 .neighbors-page .zone-head h1 {
   display: block;
+  width: fit-content;
+  max-width: 100%;
   margin-left: auto;
   margin-right: auto;
 }
@@ -1120,6 +1122,39 @@ th { background: var(--color-soft); }
   border-radius: 12px;
   text-align: center;
   text-shadow: none;
+}
+
+.grass-side-layout {
+  display: grid;
+  grid-template-columns: 6fr 4fr;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.grass-side-photo {
+  margin: 0;
+}
+
+.grass-side-photo img {
+  display: block;
+  width: 100%;
+  max-height: 420px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.grass-side-text h3 {
+  margin-top: 0;
+}
+
+@media (max-width: 760px) {
+  .grass-side-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .grass-side-text h3 {
+    margin-top: 0.6rem;
+  }
 }
 
 /* 回到生活頁：標題與副標使用綠框白字 */
