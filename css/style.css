@@ -1512,3 +1512,113 @@ th { background: var(--color-soft); }
     grid-template-columns: 1fr;
   }
 }
+
+/* 土地展區：替文字加上實色底框，避免背景影響辨讀 */
+.land-page .zone-head h1,
+.land-page .zone-head .hook,
+.land-page main > section > h2,
+.land-page .screen-text h2,
+.land-page .screen-text > p,
+.land-page main > section > p,
+.land-page figcaption {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0.6rem 0;
+  padding: 0.35rem 0.75rem;
+  color: var(--color-bg);
+  background: var(--color-main);
+  border: 2px solid var(--color-gold);
+  border-radius: var(--radius);
+}
+.land-page .zone-head h1,
+.land-page .zone-head .hook,
+.land-page main > section > h2 {
+  margin-right: auto;
+  margin-left: auto;
+}
+.land-page .screen-text h2 { margin-top: 0; }
+.land-page .soundscape,
+.land-page .farm-care-grid .flip-back,
+.land-page .kcard {
+  border: 2px solid var(--color-gold);
+}
+
+/* 日光曬穀展區：替文字加上實色底框，避免背景影響辨讀 */
+.sun-page .zone-head h1,
+.sun-page .zone-head .hook,
+.sun-page main > section > h2,
+.sun-page .screen-text h2,
+.sun-page .screen-text > p,
+.sun-page figcaption,
+.sun-page .note,
+.sun-page .journey-content h3,
+.sun-page .journey-content p {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0.6rem 0;
+  padding: 0.35rem 0.75rem;
+  color: var(--color-bg);
+  background: var(--color-main);
+  border: 2px solid var(--color-gold);
+  border-radius: var(--radius);
+}
+.sun-page .zone-head h1,
+.sun-page .zone-head .hook,
+.sun-page main > section > h2 {
+  margin-right: auto;
+  margin-left: auto;
+}
+.sun-page .screen-text h2 { margin-top: 0; }
+.sun-page .journey-viewer {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 1.2rem;
+  align-items: center;
+  padding: 1rem;
+  border: 2px solid var(--color-gold);
+  border-radius: var(--radius);
+  background: var(--color-soft);
+}
+.sun-page .journey-visual { min-width: 0; margin: 0; }
+.sun-page .journey-visual img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.sun-page .journey-content { min-width: 0; }
+.sun-page .journey-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+.sun-page .journey-pagination { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; }
+.sun-page .journey-controls button {
+  min-width: 44px;
+  min-height: 44px;
+  border: 2px solid var(--color-main);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  color: var(--color-main);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sun-page .journey-controls .journey-nav { padding: 0.4rem 0.8rem; }
+.sun-page .journey-pagination button[aria-current="step"] {
+  border-color: var(--color-gold);
+  background: var(--color-main);
+  color: var(--color-bg);
+}
+.sun-page .journey-controls button:disabled { opacity: 0.45; cursor: not-allowed; }
+.sun-page .journey-controls button:focus-visible { outline: 3px solid var(--color-gold); outline-offset: 2px; }
+@media (max-width: 760px) {
+  .sun-page .journey-viewer { grid-template-columns: 1fr; }
+  .sun-page .journey-controls { display: grid; grid-template-columns: 1fr 1fr; }
+  .sun-page .journey-pagination { grid-column: 1 / -1; grid-row: 1; }
+  .sun-page .journey-controls .journey-nav:first-child { grid-column: 1; grid-row: 2; }
+  .sun-page .journey-controls .journey-nav:last-child { grid-column: 2; grid-row: 2; }
+}

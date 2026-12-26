@@ -7,7 +7,7 @@
   <meta name="description" content="第三組線上策展：走進濁水溪畔的鹿光米農場，從田裡一路走回你的餐桌。">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="sun-page">
   <header class="site-header">
     <nav class="nav" aria-label="主選單">
       <a class="logo" href="index.html">🌾 健康稻理</a>
@@ -45,15 +45,30 @@
     </section>
     <section class="reveal">
       <h2>跟著稻穀走一趟</h2>
-      <div class="journey" id="journey" role="group" aria-label="稻穀的旅程">
-        <button type="button" data-detail="稻穗由綠轉黃、飽滿以後，就可以收割了。">收割</button>
-        <button type="button" data-detail="把割下的稻桿夾著稻粒綁成一束一束，倒掛在架子上自然風乾，大約要 10～15 天。這是參考日式垂吊工序改良的方法。">綁束倒掛</button>
-        <button type="button" data-detail="在農田旁搭起日光溫室，配合季節的日照長短和濕度，定時翻動稻穀，讓它曬得均勻。">日光溫室翻曬</button>
-        <button type="button" data-detail="用風把空殼和雜質吹走，留下飽滿的稻穀。">風選</button>
-        <button type="button" data-detail="稻穀去殼就是糙米；再把米糠、胚芽碾掉，就成了白米。">碾米</button>
-        <button type="button" data-detail="終於來到你的碗裡！">煮成米飯</button>
+      <div class="journey-viewer" id="journey" role="region" aria-roledescription="圖片翻頁" aria-label="稻穀的旅程">
+        <figure class="journey-visual">
+          <img id="journey-image" src="images/rice-harvested-field.jpg" alt="收割後留有稻茬的田地" loading="lazy">
+          <figcaption id="journey-caption">收割後的稻田。攝影：wanko，CC BY 2.0</figcaption>
+        </figure>
+        <div class="journey-content" aria-live="polite" aria-atomic="true">
+          <p id="journey-count">第 1 步／共 6 步</p>
+          <h3 id="journey-title">收割</h3>
+          <p id="journey-detail">稻穗由綠轉黃、飽滿以後，就可以收割了。</p>
+          <p id="journey-note">下一步：綁束倒掛</p>
+        </div>
       </div>
-      <div class="journey-panel" id="journey-panel" aria-live="polite"></div>
+      <div class="journey-controls">
+        <button class="journey-nav" id="journey-prev" type="button" aria-label="上一個步驟" disabled>上一步</button>
+        <div class="journey-pagination" role="group" aria-label="選擇稻穀旅程步驟">
+          <button type="button" data-step="0" aria-label="第 1 步：收割" aria-current="step">1</button>
+          <button type="button" data-step="1" aria-label="第 2 步：綁束倒掛">2</button>
+          <button type="button" data-step="2" aria-label="第 3 步：日光溫室翻曬">3</button>
+          <button type="button" data-step="3" aria-label="第 4 步：風選">4</button>
+          <button type="button" data-step="4" aria-label="第 5 步：碾米">5</button>
+          <button type="button" data-step="5" aria-label="第 6 步：煮成米飯">6</button>
+        </div>
+        <button class="journey-nav" id="journey-next" type="button" aria-label="下一個步驟">下一步</button>
+      </div>
       <div class="progress" aria-hidden="true"><span id="journey-bar"></span></div>
     </section>
     <section class="screen reveal flip-side">

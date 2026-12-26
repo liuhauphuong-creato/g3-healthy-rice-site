@@ -368,18 +368,96 @@ document.querySelectorAll('.ecology-icon-card').forEach(function (card) {
 /* ---------- 4. 稻穀的旅程（04 日光溫室曬穀）---------- */
 var journey = document.getElementById('journey');
 if (journey) {
-  var steps = journey.querySelectorAll('button');
-  var panel = document.getElementById('journey-panel');
+  var journeySteps = [
+    {
+      title: '收割',
+      detail: '稻穗由綠轉黃、飽滿以後，就可以收割了。',
+      image: 'images/rice-harvested-field.jpg',
+      alt: '收割後留有稻茬的田地',
+      caption: '收割後的稻田。攝影：wanko，CC BY 2.0'
+    },
+    {
+      title: '綁束倒掛',
+      detail: '把割下的稻桿夾著稻粒綁成一束一束，倒掛在架子上自然風乾，大約要 10～15 天。這是參考日式垂吊工序改良的方法。',
+      image: 'images/rice-hanging-drying.jpg',
+      alt: '農人將綁成束的稻穗掛在架上風乾',
+      caption: '圖：日晒米屋－鹿光米提供（旅奇傳媒報導）'
+    },
+    {
+      title: '日光溫室翻曬',
+      detail: '在農田旁搭起日光溫室，配合季節的日照長短和濕度，定時翻動稻穀，讓它曬得均勻。',
+      image: 'images/farm-sun-drying.jpg',
+      alt: '農人在日光溫室中翻動鋪在地上的稻穀',
+      caption: '圖片來源：日晒米屋－鹿光米 Facebook 公開封面圖'
+    },
+    {
+      title: '風選',
+      detail: '用風把空殼和雜質吹走，留下飽滿的稻穀。',
+      image: 'images/rice-colors.jpg',
+      alt: '不同顏色的米粒近照，作為稻米顆粒示意',
+      caption: '稻米顆粒意象圖，非風選過程實拍。攝影：Earth100，CC BY-SA 3.0'
+    },
+    {
+      title: '碾米',
+      detail: '稻穀去殼就是糙米；再把米糠、胚芽碾掉，就成了白米。',
+      image: 'images/米的秘密.jpeg',
+      alt: '圖解稻穀脫殼、碾磨成糙米與白米的過程',
+      caption: '稻米加工步驟圖解。'
+    },
+    {
+      title: '煮成米飯',
+      detail: '稻米經過加工、烹煮，終於來到你的碗裡！',
+      image: 'images/5-4.png',
+      alt: '木桌上擺著一碗白飯、魚料理與配菜',
+      caption: '一碗白飯與家常料理。'
+    }
+  ];
+  var journeyImage = document.getElementById('journey-image');
+  var journeyCaption = document.getElementById('journey-caption');
+  var journeyCount = document.getElementById('journey-count');
+  var journeyTitle = document.getElementById('journey-title');
+  var journeyDetail = document.getElementById('journey-detail');
+  var journeyNote = document.getElementById('journey-note');
+  var journeyStepButtons = document.querySelectorAll('.journey-pagination [data-step]');
+  var journeyPrevious = document.getElementById('journey-prev');
+  var journeyNext = document.getElementById('journey-next');
   var bar = document.getElementById('journey-bar');
-  function goStep(i) {
-    steps.forEach(function (b, j) { if (j === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
-    var b = steps[i];
-    panel.innerHTML = '<p class="big">' + (i + 1) + '. ' + b.textContent + '</p><p>' + b.dataset.detail + '</p>' +
-      (i < steps.length - 1 ? '<p class="note">下一步：' + steps[i + 1].textContent + '</p>' : '<p class="note">旅程完成！這碗飯，走了好長一段路。</p>');
-    bar.style.width = ((i + 1) / steps.length * 100) + '%';
+  var currentJourneyStep = 0;
+  function goToJourneyStep(stepIndex) {
+    var step = journeySteps[stepIndex];
+    if (!step) return;
+
+    currentJourneyStep = stepIndex;
+    journeyImage.src = step.image;
+    journeyImage.alt = step.alt;
+    journeyCaption.textContent = step.caption;
+    journeyCount.textContent = '第 ' + (stepIndex + 1) + ' 步／共 ' + journeySteps.length + ' 步';
+    journeyTitle.textContent = step.title;
+    journeyDetail.textContent = step.detail;
+    journeyNote.textContent = stepIndex < journeySteps.length - 1
+      ? '下一步：' + journeySteps[stepIndex + 1].title
+      : '旅程完成！這碗飯，走了好長一段路。';
+    journeyStepButtons.forEach(function (button, buttonIndex) {
+      if (buttonIndex === stepIndex) button.setAttribute('aria-current', 'step');
+      else button.removeAttribute('aria-current');
+    });
+    journeyPrevious.disabled = stepIndex === 0;
+    journeyNext.disabled = stepIndex === journeySteps.length - 1;
+    bar.style.width = ((stepIndex + 1) / journeySteps.length * 100) + '%';
   }
-  steps.forEach(function (b, i) { b.addEventListener('click', function () { goStep(i); }); });
-  goStep(0);
+
+  journeyStepButtons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      goToJourneyStep(Number(button.dataset.step));
+    });
+  });
+  journeyPrevious.addEventListener('click', function () {
+    goToJourneyStep(currentJourneyStep - 1);
+  });
+  journeyNext.addEventListener('click', function () {
+    goToJourneyStep(currentJourneyStep + 1);
+  });
+  goToJourneyStep(0);
 }
 
 /* ---------- 5. 小測驗（05 回到自己的生活）---------- */
